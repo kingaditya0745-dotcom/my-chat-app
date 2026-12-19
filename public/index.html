@@ -1,0 +1,30 @@
+
+#### **4. `public/index.html` (Login Page)**
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>Login</title>
+</head>
+<body>
+    <div class="login-container">
+        <h2>ChatApp</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" placeholder="Password">
+        <button onclick="login()">Log In</button>
+    </div>
+
+    <script>
+        function login() {
+            const user = document.getElementById('username').value;
+            if(user) {
+                localStorage.setItem('chat-user', user); // Save name locally
+                window.location.href = '/chat'; // Move to chat page
+            } else {
+                alert("Please enter a username");
+            }
+        }
+    </script>
+</body>
+</html>
